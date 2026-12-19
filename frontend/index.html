@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingkar — Arisan on Stellar</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 960px; padding: 24px 16px 64px; line-height: 1.5; }
+  h1 { margin-bottom: 4px; }
+  .sub { opacity: .75; margin-top: 0; }
+  .card { border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+          border-radius: 12px; padding: 16px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); vertical-align: top; }
+  code { font-size: 12px; word-break: break-all; }
+  button { cursor: pointer; padding: 6px 12px; border-radius: 8px; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px;
+           border: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+  .paid { color: #1a9e54; font-weight: 600; }
+  .missed { color: #d64545; font-weight: 600; }
+  #log { font-size: 13px; white-space: pre-wrap; max-height: 260px; overflow: auto; }
+  input { padding: 6px 8px; border-radius: 8px; width: min(560px, 100%); font-family: monospace; font-size: 12px; }
+  .note { font-size: 13px; opacity: .8; }
+</style>
+</head>
+<body>
+<h1>Lingkar</h1>
+<p class="sub">Arisan (rotating savings circle) on Stellar — one Soroban contract,
+every member gets their own muxed contract deposit address (<code>W…</code>, CAP-84).</p>
+
+<div class="card">
+  <div class="row">
+    <strong>Demo mode:</strong>
+    <span class="badge">local simulator</span>
+    <span class="note">This page runs the exact contract state machine in your browser
+    (no network, no wallet). On testnet, the same clicks become Soroban invocations;
+    each contribution is a SEP-41 transfer to the member's <code>W…</code> address so the
+    token event itself attributes the deposit to that seat.</span>
+  </div>
+  <p class="note">Lingkar contract address (deployed on Stellar testnet 19 Dec 2026 —
+  testnet contract id; edit it and every <code>W…</code> address below re-derives):</p>
+  <input id="contractAddress" value="CB7V3SOJZQCNWREMCTI2I4C2MFYG7V65OBXNNTHAVX23JJG7XSNEQWAJ" spellcheck="false">
+</div>
+
+<div class="card">
+  <div class="row" id="circleSummary"></div>
+  <table>
+    <thead><tr>
+      <th>Seat</th><th>Member</th><th>Deposit address (W…)</th>
+      <th>This round</th><th>Missed</th><th>Balance</th><th></th>
+    </tr></thead>
+    <tbody id="members"></tbody>
+  </table>
+  <div class="row" style="margin-top:12px">
+    <button id="advance">⏩ Advance past round deadline</button>
+    <button id="claim">Claim payout (recipient, after deadline)</button>
+    <button id="reset">Reset demo</button>
+  </div>
+  <p class="note">Round recipient = seat equal to the round number (join order).
+  When the pot fills, payout is automatic. After the deadline, the recipient can
+  claim a shortfall pot and unpaid members get a permanent missed mark.</p>
+</div>
+
+<div class="card">
+  <strong>Events</strong>
+  <div id="log"></div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

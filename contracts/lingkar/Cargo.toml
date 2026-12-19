@@ -1,0 +1,17 @@
+[package]
+name = "lingkar"
+version = "0.1.0"
+edition = "2021"
+description = "Lingkar — arisan (rotating savings circle) Soroban contract with muxed contract deposit addresses"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Protocol 30 (CAP-84 muxed contract addresses). Contracts built with
+# soroban-sdk v30 must be built with stellar-cli v30.0.0 or newer.
+soroban-sdk = "30"
+
+[dev-dependencies]
+soroban-sdk = { version = "30", features = ["testutils"] }
